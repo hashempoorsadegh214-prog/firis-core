@@ -30,7 +30,7 @@ jobs:
       - name: نصب وابستگی‌های لازم
         run: |
           python -m pip install --upgrade pip
-          pip install geopandas shapely requests
+          pip install geopandas shapely requests rasterio numpy
 
       - name: اجرای اسکریپت محاسبه و پیش‌بینی FWI
         run: |
@@ -44,7 +44,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "تغییری برای کامیت وجود نداشت."
           else
-            git commit -m "chore: بروزرسانی خودکار پیش‌بینی FWI [skip ci]"
+            git commit -m "chore: بروزرسانی خودکار پیش‌بینی FWI و اوزان AHP [skip ci]"
             git push
           fi
 
