@@ -1,12 +1,14 @@
-#!/usr/init/env python3
+#!/usr/bin/env python3
 """
 FIRIS-CORE - Integrated Fire Danger Calculation Engine (Per-Polygon Zonal Stats)
+Calculates Fire Danger using AHP/WLC:
+FLI = (0.35 * FWI) + (0.40 * Fuel) + (0.25 * Topo)
 """
 
 import csv
 import json
 import os
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -49,7 +51,7 @@ def parse_days_ahead():
         return 10
 
 def extract_raster_mean(raster_path, geometry):
-    """استخراج میانگین رستر در محدوده پلیگون مشخص"""
+    """استخراج میانگین رستر در محدوده پلیگون مشخص با حذف داده‌های نامعتبر"""
     if not raster_path.exists():
         return 0.2
     try:
@@ -86,8 +88,12 @@ def extract_series(payload):
 
 def request_point_series(session, lon, lat, start_date, end_date):
     params = {
-        "format": "json", "service": "WMS", "request": "GetTimeseries",
-        "model": "ecmwf", "day_gte": start_date.isoformat(), "day_lte": end_date.isoformat(),
+        "format": "json",
+        "service": "WMS",
+        "request": "GetTimeseries",
+        "model": "ecmwf",
+        "day_gte": start_date.isoformat(),
+        "day_lte": end_date.isoformat(),
         "point": f"({round(lon, 6)} {round(lat, 6)})",
     }
     for attempt in range(3):
@@ -144,11 +150,11 @@ def main():
     for idx, area in enumerate(all_areas, start=1):
         print(f"[{idx}/{len(all_areas)}] پردازش: {area['name']}")
         
-        # استخراج سوخت و توپوگرافی اختصاصی هر پلیگون
+        # استخراج مقادیر سوخت و توپوگرافی به تفکیک هر پلیگون
         fuel_score = extract_raster_mean(FUEL_RASTER, area["geometry"])
         topo_score = extract_raster_mean(TOPO_RASTER, area["geometry"])
 
-        # دریافت هواشناسی اختصاصی مختصات مرکزی همان پلیگون
+        # دریافت داده‌های اقلیمی نقطه مرکزی هر منطقه
         series, _ = request_point_series(session, area["lon"], area["lat"], start_date, end_date)
         series_map = {item["date"]: item["fwi"] for item in series}
 
@@ -157,7 +163,7 @@ def main():
             curr_date = (start_date + timedelta(days=offset)).isoformat()
             raw_fwi = series_map.get(curr_date, 5.0)
 
-            # فرمول تلفیقی AHP / WLC اختصاصی این ناحیه
+            # محاسبه خطر ترکیبی با روش AHP / WLC
             fuel_factor = fuel_score * 30.0
             topo_factor = topo_score * 25.0
             final_risk = round((0.35 * raw_fwi) + (0.40 * fuel_factor) + (0.25 * topo_factor), 2)
@@ -188,8 +194,28 @@ def main():
             "forecast": area_daily
         }
 
+    # میانگین استانی
+    provincial_daily = {}
+    for offset in range(days_ahead + 1):
+        curr_date = (start_date + timedelta(days=offset)).isoformat()
+        day_risks = [
+            a["forecast"][curr_date]["risk_score"]
+            for a in areas_forecast.values()
+            if curr_date in a["forecast"]
+        ]
+        if day_risks:
+            provincial_daily[curr_date] = {
+                "mean_risk": round(sum(day_risks) / len(day_risks), 2),
+                "max_risk": round(max(day_risks), 2)
+            }
+
     output_data = {
-        "metadata": {"generated_at": now_tehran().isoformat(), "total_areas": len(all_areas)},
+        "metadata": {
+            "generated_at": now_tehran().isoformat(),
+            "weights": {"fwi": 0.35, "fuel": 0.40, "topo": 0.25},
+            "total_areas": len(all_areas)
+        },
+        "provincial_summary": provincial_daily,
         "areas": areas_forecast
     }
 
@@ -197,11 +223,14 @@ def main():
         json.dump(output_data, f, ensure_ascii=False, indent=2)
 
     with open(CSV_OUTPUT, "w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, fieldnames=["date", "area_id", "area_name", "area_type", "fwi", "fuel_score", "topo_score", "final_risk"])
+        writer = csv.DictWriter(
+            f,
+            fieldnames=["date", "area_id", "area_name", "area_type", "fwi", "fuel_score", "topo_score", "final_risk"]
+        )
         writer.writeheader()
         writer.writerows(csv_rows)
 
-    print("تمام مناطق با موفقیت پردازش و مقادیر تفکیک شدند.")
+    print("تمام مناطق با موفقیت پردازش و ذخیره شدند.")
 
 if __name__ == "__main__":
     main()
