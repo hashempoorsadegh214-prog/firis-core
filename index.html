@@ -1,26 +1,368 @@
-function bindRegion(feature, layer, type) {
-    const name = getRegionName(feature, type === 'protected' ? 'منطقه چهارگانه' : 'منطقه شکار ممنوع');
-    
-    // محاسبه آمار رستر محلی برای همین پلیگون (اگر تابع regionStatistics موجود باشد)
-    let stats = typeof regionStatistics === 'function' ? regionStatistics(feature) : null;
-    let meanVal = stats && stats.mean !== undefined ? stats.mean : 0.0;
-    let riskInfo = typeof getRisk === 'function' ? getRisk(meanVal) : { label: 'نامشخص', color: '#777' };
-
-    let html = `
-        <div style="font-family: 'B Nazanin', Tahoma, sans-serif; direction: rtl; text-align: right; min-width: 180px;">
-            <b style="color: #1b4332; font-size: 14px;">${name}</b><br>
-            <span style="font-size: 12px; color: #555;">نوع: ${type === 'protected' ? 'منطقه چهارگانه' : 'منطقه شکار ممنوع'}</span><hr style="margin: 5px 0;">
-            <div style="font-size: 13px;">
-                <b>میانگین خطر (FLI):</b> ${meanVal.toFixed(2)}<br>
-                <b>طبقه خطر:</b> <span style="color: ${riskInfo.color}; font-weight: bold;">${riskInfo.label}</span>
-            </div>
-        </div>
-    `;
-    
-    layer.bindPopup(html);
-    
-    // رنگ‌آمیزی پویا بر اساس خطر محلی منطقه (اختیاری)
-    if (riskInfo && riskInfo.color) {
-        layer.setStyle({ fillColor: riskInfo.color, color: '#333', weight: 1, fillOpacity: 0.6 });
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سامانه پیش‌بینی خطر حریق استان فارس (FIRIS)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    @font-face {
+      font-family: "B Nazanin";
+      src: local("B Nazanin"), local("BNazanin"), local("Nazanin");
+      font-display: swap;
     }
-}
+
+    :root {
+      --font-main: "B Nazanin", Tahoma, Arial, sans-serif;
+      --color-primary: #1b4332;
+      --color-accent: #facc15;
+      --color-bg: #f8fafc;
+      --color-text: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-main) !important;
+      font-weight: bold;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--color-bg);
+      color: var(--color-text);
+    }
+
+    /* هدر اصلی سامانه */
+    .app-header {
+      height: 70px;
+      background-color: var(--color-primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      position: relative;
+    }
+
+    .header-content {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-title-box {
+      text-align: center;
+      flex-grow: 1;
+    }
+
+    .header-title {
+      color: var(--color-accent);
+      font-size: 1.6rem;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .header-actions-right, .header-actions-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .header-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: var(--color-accent);
+    }
+
+    /* منوی کشویی لایه‌ها */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 50px;
+      right: 0;
+      background: white;
+      color: var(--color-text);
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
+      min-width: 180px;
+      z-index: 1100;
+      border: 1px solid #cbd5e1;
+    }
+
+    .dropdown-menu.show {
+      display: block;
+    }
+
+    .dropdown-menu label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* بدنه نقشه */
+    .app-main {
+      width: 100%;
+      height: calc(100vh - 70px);
+      position: relative;
+    }
+
+    #map {
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* پنل شناور سنجش خطر */
+    .risk-panel {
+      position: absolute;
+      bottom: 25px;
+      right: 25px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      width: 300px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .gauge-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .gauge-box {
+      position: relative;
+      width: 75px;
+      height: 75px;
+      flex-shrink: 0;
+    }
+
+    .gauge-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .gauge-bg {
+      fill: none;
+      stroke: #e2e8f0;
+      stroke-width: 8;
+    }
+
+    .gauge-bar {
+      fill: none;
+      stroke: #22c55e;
+      stroke-width: 8;
+      stroke-dasharray: 326.7;
+      stroke-dashoffset: 100;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.6s ease, stroke 0.6s ease;
+    }
+
+    .gauge-text {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.1rem;
+      color: var(--color-primary);
+    }
+
+    .gauge-text small {
+      font-size: 0.7rem;
+      color: #64748b;
+    }
+
+    .area-name {
+      font-size: 1.15rem;
+      color: var(--color-primary);
+      margin-bottom: 4px;
+    }
+
+    .risk-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      color: white;
+      font-size: 0.85rem;
+      background: #64748b;
+    }
+
+    /* راهنمای طبقات خطر */
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* پاپ‌آپ نقشه با فونت بی نازنین */
+    .leaflet-popup-content, .leaflet-tooltip {
+      font-family: var(--font-main) !important;
+      font-size: 1rem !important;
+      font-weight: bold !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- هدر اصلی سامانه -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="header-actions-right">
+        <button id="layersBtn" class="header-btn" title="مدیریت لایه‌ها">🗺️ لایه‌ها</button>
+        <div id="layersMenu" class="dropdown-menu">
+          <label><input type="checkbox" id="chkFars" checked> مرز استان فارس</label>
+          <label><input type="checkbox" id="chkProtected" checked> مناطق چهارگانه</label>
+          <label><input type="checkbox" id="chkHunting" checked> مناطق شکارممنوع</label>
+        </div>
+      </div>
+
+      <div class="header-title-box">
+        <h1 class="header-title">سامانه پیش‌بینی و پهنه‌بندی خطر حریق استان فارس</h1>
+      </div>
+
+      <div class="header-actions-left">
+        <button id="btnFit" class="header-btn" title="بزرگنمایی استان">🎯</button>
+        <button id="btnTomorrow" class="header-btn" title="پیش‌بینی ۲۴ ساعت آینده">⏱️ پیش‌بینی فردا</button>
+        <a id="excelButton" class="header-btn" href="data/fars_fwi_forecast.csv" download title="دریافت گزارش اکسل">📊 اکسل</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- بدنه نقشه و پنل سنجش خطر -->
+  <main class="app-main">
+    <div id="map"></div>
+
+    <div class="risk-panel">
+      <div class="gauge-container">
+        <div class="gauge-box">
+          <svg class="gauge-svg" viewBox="0 0 120 120">
+            <circle class="gauge-bg" cx="60" cy="60" r="52"></circle>
+            <circle id="gaugeProgress" class="gauge-bar" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="gauge-text">
+            <span id="gaugeValue">—</span>
+            <small>FLI</small>
+          </div>
+        </div>
+        <div class="gauge-info">
+          <div id="selectedAreaName" class="area-name">استان فارس</div>
+          <div id="riskLevelBadge" class="risk-badge" style="background: #22c55e;">متوسط</div>
+        </div>
+      </div>
+
+      <!-- راهنمای ۵ طبقه استاندارد -->
+      <div class="legend-list">
+        <div class="legend-item"><span class="dot" style="background: #22c55e;"></span><span>کم (۰ - ۲۵)</span></div>
+        <div class="legend-item"><span class="dot" style="background: #eab308;"></span><span>متوسط (۲۵ - ۵۰)</span></div>
+        <div class="legend-item"><span class="dot" style="background: #f97316;"></span><span>زیاد (۵۰ - ۷۵)</span></div>
+        <div class="legend-item"><span class="dot" style="background: #ef4444;"></span><span>خیلی زیاد (۷۵ - ۹۰)</span></div>
+        <div class="legend-item"><span class="dot" style="background: #a855f7;"></span><span>بحرانی (> ۹۰)</span></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // راه‌اندازی نقشه و پاپ‌آپ‌های پویا
+    const map = L.map('map', { zoomControl: false }).setView([29.5916, 52.5837], 7);
+    L.control.zoom({ position: 'topleft' }).addTog(map);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: 'FIRIS Core'
+    }).addTo(map);
+
+    // مدیریت منوی لایه‌ها
+    document.getElementById('layersBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('layersMenu').classList.toggle('show');
+    });
+    document.addEventListener('click', () => {
+      document.getElementById('layersMenu').classList.remove('show');
+    });
+
+    // تعیین طبقه خطر بر اساس استاندارد
+    function getRisk(val) {
+      if (val <= 25) return { label: 'کم', color: '#22c55e' };
+      if (val <= 50) return { label: 'متوسط', color: '#eab308' };
+      if (val <= 75) return { label: 'زیاد', color: '#f97316' };
+      if (val <= 90) return { label: 'خیلی زیاد', color: '#ef4444' };
+      return { label: 'بحرانی', color: '#a855f7' };
+    }
+
+    // به‌روزرسانی گیج ۳۶۰ درجه
+    function updateGauge(val, name) {
+      document.getElementById('selectedAreaName').textContent = name;
+      document.getElementById('gaugeValue').textContent = val.toFixed(1);
+      const risk = getRisk(val);
+      const badge = document.getElementById('riskLevelBadge');
+      badge.textContent = risk.label;
+      badge.style.background = risk.color;
+
+      const offset = 326.7 - (Math.min(val, 100) / 100) * 326.7;
+      const bar = document.getElementById('gaugeProgress');
+      bar.style.strokeDashoffset = offset;
+      bar.style.stroke = risk.color;
+    }
+
+    updateGauge(14.2, 'استان فارس (میانگین)');
+
+    // دکمه بازگشت به نمای استان
+    document.getElementById('btnFit').addEventListener('click', () => {
+      map.setView([29.5916, 52.5837], 7);
+      updateGauge(14.2, 'استان فارس (میانگین)');
+    });
+  </script>
+</body>
+</html>
