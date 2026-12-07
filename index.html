@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>سامانه پیش‌بینی و پهنه‌بندی خطر حریق فارس</title>
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIINfQ3cQf2tW8Qx0kQf3j2nK7mJqXW2uCw="
+    crossorigin=""
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <div>
+      <h1>سامانه پیش‌بینی و پهنه‌بندی خطر حریق فارس</h1>
+      <p>مدل ترکیبی FWI، سوخت و توپوگرافی</p>
+    </div>
+
+    <div class="header-badge">
+      FIRIS CORE
+    </div>
+  </header>
+
+  <main class="app-layout">
+
+    <aside class="sidebar">
+
+      <section class="panel">
+        <h2>کنترل نمایش</h2>
+
+        <label class="control-label" for="baseMapSelect">
+          نقشه پایه
+        </label>
+
+        <select id="baseMapSelect">
+          <option value="osm">OpenStreetMap</option>
+          <option value="google-hybrid">Google Hybrid</option>
+        </select>
+
+        <label class="control-label" for="filterSelect">
+          فیلتر مکانی
+        </label>
+
+        <select id="filterSelect">
+          <option value="fars">کل استان فارس</option>
+          <option value="protected">مناطق حفاظت‌شده</option>
+          <option value="hunting">مناطق شکار ممنوع</option>
+        </select>
+      </section>
+
+      <section class="panel">
+        <h2>وزن‌های مدل AHP</h2>
+
+        <div class="weight-row">
+          <span>شاخص هواشناسی حریق (FWI)</span>
+          <strong>۳۵٪</strong>
+        </div>
+
+        <div class="weight-row">
+          <span>لایه سوخت</span>
+          <strong>۴۰٪</strong>
+        </div>
+
+        <div class="weight-row">
+          <span>توپوگرافی</span>
+          <strong>۲۵٪</strong>
+        </div>
+
+        <div class="formula">
+          FLI = 0.35 × FWI + 0.40 × Fuel + 0.25 × Topo
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>طبقات خطر</h2>
+
+        <div class="legend-item">
+          <span class="legend-color low"></span>
+          <span>کم</span>
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-color moderate"></span>
+          <span>متوسط</span>
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-color high"></span>
+          <span>زیاد</span>
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-color very-high"></span>
+          <span>خیلی زیاد</span>
+        </div>
+
+        <div class="legend-item">
+          <span class="legend-color critical"></span>
+          <span>بحرانی</span>
+        </div>
+      </section>
+
+      <section class="panel status-panel">
+        <h2>وضعیت سامانه</h2>
+        <p id="systemStatus">در حال آماده‌سازی نقشه...</p>
+      </section>
+
+    </aside>
+
+    <section class="map-section">
+      <div id="map"></div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <span>FIRIS Core</span>
+    <span>مدل AHP و WLC</span>
+  </footer>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
