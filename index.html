@@ -5,7 +5,261 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>سامانه پیش‌بینی خطر حریق استان فارس (FIRIS)</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="style.css">
+  <style>
+    @font-face {
+      font-family: "B Nazanin";
+      src: local("B Nazanin"), local("BNazanin"), local("Nazanin");
+      font-display: swap;
+    }
+
+    :root {
+      --font-main: "B Nazanin", Tahoma, Arial, sans-serif;
+      --color-primary: #1b4332;
+      --color-accent: #facc15;
+      --color-bg: #f8fafc;
+      --color-text: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-main) !important;
+      font-weight: bold;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--color-bg);
+      color: var(--color-text);
+    }
+
+    /* هدر اصلی سامانه */
+    .app-header {
+      height: 70px;
+      background-color: var(--color-primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      position: relative;
+    }
+
+    .header-content {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-title-box {
+      text-align: center;
+      flex-grow: 1;
+    }
+
+    .header-title {
+      color: var(--color-accent);
+      font-size: 1.6rem;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .header-actions-right, .header-actions-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .header-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: var(--color-accent);
+    }
+
+    /* منوی کشویی لایه‌ها */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 50px;
+      right: 0;
+      background: white;
+      color: var(--color-text);
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
+      min-width: 180px;
+      z-index: 1100;
+      border: 1px solid #cbd5e1;
+    }
+
+    .dropdown-menu.show {
+      display: block;
+    }
+
+    .dropdown-menu label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .dropdown-menu label:last-child {
+      margin-bottom: 0;
+    }
+
+    /* بدنه نقشه */
+    .app-main {
+      width: 100%;
+      height: calc(100vh - 70px);
+      position: relative;
+    }
+
+    #map {
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* پنل شناور سنجش خطر */
+    .risk-panel {
+      position: absolute;
+      bottom: 25px;
+      right: 25px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      width: 300px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .gauge-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .gauge-box {
+      position: relative;
+      width: 75px;
+      height: 75px;
+      flex-shrink: 0;
+    }
+
+    .gauge-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .gauge-bg {
+      fill: none;
+      stroke: #e2e8f0;
+      stroke-width: 8;
+    }
+
+    .gauge-bar {
+      fill: none;
+      stroke: #22c55e;
+      stroke-width: 8;
+      stroke-dasharray: 326.7;
+      stroke-dashoffset: 100;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.6s ease, stroke 0.6s ease;
+    }
+
+    .gauge-text {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.1rem;
+      color: var(--color-primary);
+    }
+
+    .gauge-text small {
+      font-size: 0.7rem;
+      color: #64748b;
+    }
+
+    .gauge-info {
+      flex-grow: 1;
+    }
+
+    .area-name {
+      font-size: 1.15rem;
+      color: var(--color-primary);
+      margin-bottom: 4px;
+    }
+
+    .risk-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      color: white;
+      font-size: 0.85rem;
+      background: #64748b;
+    }
+
+    /* راهنمای طبقات خطر */
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95krem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* سفارشی‌سازی متن پاپ‌آپ نقشه */
+    .leaflet-popup-content, .leaflet-tooltip {
+      font-family: var(--font-main) !important;
+      font-size: 1rem !important;
+      font-weight: bold !important;
+    }
+  </style>
 </head>
 <body>
 
