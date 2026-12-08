@@ -36,7 +36,6 @@
       color: var(--color-text);
     }
 
-    /* هدر با چیدمان اختصاصی */
     .app-header {
       height: 70px;
       background-color: var(--color-primary);
@@ -49,7 +48,6 @@
       z-index: 1000;
     }
 
-    /* دکمه‌ها تماماً سمت راست */
     .header-actions-right {
       display: flex;
       align-items: center;
@@ -80,7 +78,6 @@
       transform: translateY(-1px);
     }
 
-    /* متن دقیقاً وسط هدر */
     .header-title-box {
       position: absolute;
       left: 50%;
@@ -97,7 +94,6 @@
       text-shadow: 0 2px 4px rgba(0,0,0,0.35);
     }
 
-    /* منوی کشویی لایه‌ها */
     .dropdown-menu {
       display: none;
       position: absolute;
@@ -142,7 +138,6 @@
       z-index: 1;
     }
 
-    /* پنل گیج با راهنمای ظریف و بدون عدد */
     .risk-panel {
       position: absolute;
       bottom: 25px;
@@ -153,7 +148,7 @@
       border-radius: 12px;
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
       z-index: 1000;
-      width: 270px;
+      width: 290px;
       border: 1px solid #e2e8f0;
     }
 
@@ -214,11 +209,15 @@
       color: #64748b;
     }
 
+    .gauge-info {
+      flex-grow: 1;
+    }
+
     .area-name {
       font-size: 1.05rem;
       color: var(--color-primary);
       margin-bottom: 4px;
-      max-width: 160px;
+      max-width: 170px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -233,7 +232,17 @@
       background: #64748b;
     }
 
-    /* نوار و راهنمای ظریف بدون عدد */
+    .date-panel {
+      font-size: 0.82rem;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
     .fine-gradient-bar {
       display: flex;
       height: 6px;
@@ -272,24 +281,15 @@
       font-size: 1rem !important;
       font-weight: bold !important;
     }
-
-    /* استایل کنترل لایه گوشه نقشه */
-    .leaflet-control-layers {
-      font-family: var(--font-main) !important;
-      border-radius: 8px !important;
-      border: 1px solid #cbd5e1 !important;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.15) !important;
-    }
   </style>
 </head>
 <body>
 
   <header class="app-header">
-    <!-- آیکون‌های هدر همه بدون اسم در بالا سمت راست -->
     <div class="header-actions-right">
       <button id="layersBtn" class="header-btn" title="مدیریت لایه‌ها">🗺️</button>
       <button id="btnFit" class="header-btn" title="بزرگنمایی و مرکز استان">🎯</button>
-      <button id="btnTomorrow" class="header-btn" title="پیش‌بینی ۲۴ ساعت آینده">⏱️</button>
+      <button id="btnTomorrow" class="header-btn" title="تغییر تاریخ پیش‌بینی">⏱️</button>
       <a id="excelButton" class="header-btn" href="data/fars_fwi_forecast.csv" download title="دریافت گزارش اکسل">📊</a>
       
       <div id="layersMenu" class="dropdown-menu">
@@ -299,7 +299,6 @@
       </div>
     </div>
 
-    <!-- عنوان دقیقاً در مرکز هدر -->
     <div class="header-title-box">
       <h1 class="header-title">سامانه پیش‌بینی و پهنه‌بندی خطر حریق استان فارس</h1>
     </div>
@@ -326,7 +325,12 @@
         </div>
       </div>
 
-      <!-- راهنمای ظریف و باریک بدون اعداد -->
+      <!-- پنل تاریخ‌های امروز و تاریخ پیش‌بینی -->
+      <div class="date-panel">
+        <div>امروز: <span id="lblTodayDate">...</span></div>
+        <div>پیش‌بینی: <span id="lblForecastDate">...</span></div>
+      </div>
+
       <div class="fine-gradient-bar">
         <span style="background: #22c55e;"></span>
         <span style="background: #eab308;"></span>
@@ -346,7 +350,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    // ۱. تعریف لایه‌های پایه نقشه (اوپن‌استریت و ماهواره‌ای هیبرید)
     const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
       attribution: 'OSM'
@@ -366,22 +369,29 @@
 
     L.control.zoom({ position: 'topleft' }).addTo(map);
 
-    // سوییچر لایه نقشه هیبرید و پیش‌فرض
     const baseMaps = {
       "نقشه استاندارد": osmLayer,
       "تصویر ماهواره‌ای": hybridLayer
     };
     L.control.layers(baseMaps, null, { position: 'topleft' }).addTo(map);
 
-    // ۲. متغیرهای لایه‌ها و پایش وضعیت انتخاب
     let farsLayer = null;
     let protectedLayer = null;
     let huntingLayer = null;
     let forecastData = null;
     let currentDateKey = null;
-    let currentSelectedLayer = null; // برای فریم دادن به منطقه انتخاب شده
+    let currentSelectedLayer = null;
 
-    // ۳. تابع طبقه‌بندی خطر
+    // تبدیل تاریخ میلادی به تاریخ هجری شمسی زیبا
+    function formatJalali(dateStr) {
+      try {
+        const d = new Date(dateStr);
+        return new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium' }).format(d);
+      } catch (e) {
+        return dateStr;
+      }
+    }
+
     function getRisk(val) {
       if (val <= 25) return { label: 'کم', color: '#22c55e' };
       if (val <= 50) return { label: 'متوسط', color: '#eab308' };
@@ -423,16 +433,16 @@
       return null;
     }
 
-    // ایجاد افکت فریم (Highlight Frame) دور منطقه انتخاب‌شده
+    // ایجاد فریم (خط ممتد برجسته دور منطقه انتخاب‌شده بدون گم شدن زیر مناطق مجاور)
     function highlightSelectedArea(layer, defaultStyle) {
       if (currentSelectedLayer && currentSelectedLayer.resetStyle) {
         currentSelectedLayer.resetStyle();
       }
       layer.setStyle({
-        weight: 4,
+        weight: 5,
         color: '#ffffff',
-        dashArray: '4, 4',
-        fillOpacity: 0.85
+        dashArray: '',
+        fillOpacity: 0.95
       });
       layer.bringToFront();
       currentSelectedLayer = {
@@ -452,19 +462,23 @@
     }
 
     async function initLayers() {
+      const todayISO = new Date().toISOString().split('T')[0];
+      document.getElementById('lblTodayDate').textContent = formatJalali(todayISO);
+
       try {
         const fRes = await fetch('data/fars_fwi_forecast.json');
         if (fRes.ok) {
           forecastData = await fRes.json();
           const dates = Object.keys(forecastData.provincial_summary || {});
-          if (dates.length > 0) currentDateKey = dates[0];
-          
-          if (currentDateKey && forecastData.provincial_summary[currentDateKey]) {
+          if (dates.length > 0) {
+            currentDateKey = dates[0];
+            document.getElementById('lblForecastDate').textContent = formatJalali(currentDateKey);
             const pMean = forecastData.provincial_summary[currentDateKey].mean_risk;
             updateGauge(pMean, 'استان فارس');
           }
         }
       } catch (e) {
+        document.getElementById('lblForecastDate').textContent = formatJalali(todayISO);
         updateGauge(14.2, 'استان فارس');
       }
 
@@ -472,76 +486,22 @@
       const farsData = await loadGeoJson(['fars.geojson', 'data/fars.geojson']);
       if (farsData) {
         farsLayer = L.geoJSON(farsData, {
-          style: { 
-            color: '#ef4444', 
-            weight: 2.5, 
-            fillOpacity: 0.02 
-          }
+          style: { color: '#ef4444', weight: 2.5, fillOpacity: 0.01 }
         }).addTo(map);
         map.fitBounds(farsLayer.getBounds(), { padding: [20, 20] });
       }
 
-      // ۲. مرز مناطق چهارگانه: سبز رنگ
-      const protData = await loadGeoJson(['protected.geojson', 'data/protected.geojson']);
-      if (protData) {
-        protectedLayer = L.geoJSON(protData, {
-          style: (f) => {
-            const name = getFeatureName(f.properties);
-            const rData = getAreaRiskData(name);
-            const score = rData && rData.current ? rData.current.risk_score : 20;
-            return { 
-              color: '#22c55e',          // مرز سبز
-              fillColor: getRisk(score).color, 
-              fillOpacity: 0.55, 
-              weight: 2.2 
-            };
-          },
-          onEachFeature: (feature, layer) => {
-            const name = getFeatureName(feature.properties);
-            const rData = getAreaRiskData(name);
-            const score = rData && rData.current ? rData.current.risk_score : 20;
-            const fwi = rData && rData.current ? rData.current.fwi : '—';
-            const risk = getRisk(score);
-
-            layer.bindPopup(`
-              <div style="font-family:'B Nazanin'; direction:rtl; text-align:right;">
-                <b style="color:#1b4332; font-size:15px;">${name}</b><br>
-                <small style="color:#666;">نوع: منطقه چهارگانه</small><hr style="margin:4px 0;">
-                <div>شاخص FLI: <b>${score}</b></div>
-                <div>شاخص جوی FWI: <b>${fwi}</b></div>
-                <div>طبقه خطر: <b style="color:${risk.color};">${risk.label}</b></div>
-              </div>
-            `);
-
-            layer.on('click', () => {
-              updateGauge(score, name);
-              highlightSelectedArea(layer, {
-                color: '#22c55e',
-                fillColor: getRisk(score).color,
-                fillOpacity: 0.55,
-                weight: 2.2,
-                dashArray: null
-              });
-            });
-          }
-        }).addTo(map);
-      }
-
-      // ۳. مرز مناطق شکار ممنوع: زرد رنگ
+      // ۲. مناطق شکار ممنوع: مرز و داخل تماماً زرد
+      // قرارگیری در لایه زیرین جهت جلوگیری از محو کردن مناطق چهارگانه
       const huntData = await loadGeoJson(['hunting.geojson', 'data/hunting.geojson']);
       if (huntData) {
         huntingLayer = L.geoJSON(huntData, {
-          style: (f) => {
-            const name = getFeatureName(f.properties);
-            const rData = getAreaRiskData(name);
-            const score = rData && rData.current ? rData.current.risk_score : 28;
-            return { 
-              color: '#eab308',          // مرز زرد
-              fillColor: getRisk(score).color, 
-              fillOpacity: 0.55, 
-              weight: 2.2 
-            };
-          },
+          style: (f) => ({
+            color: '#ca8a04',
+            fillColor: '#eab308', // داخل کاملاً زرد
+            fillOpacity: 0.55,
+            weight: 2
+          }),
           onEachFeature: (feature, layer) => {
             const name = getFeatureName(feature.properties);
             const rData = getAreaRiskData(name);
@@ -559,34 +519,76 @@
               </div>
             `);
 
-            layer.on('click', () => {
+            layer.on('click', (e) => {
+              L.DomEvent.stopPropagation(e);
               updateGauge(score, name);
               highlightSelectedArea(layer, {
-                color: '#eab308',
-                fillColor: getRisk(score).color,
+                color: '#ca8a04',
+                fillColor: '#eab308',
                 fillOpacity: 0.55,
-                weight: 2.2,
-                dashArray: null
+                weight: 2
               });
             });
           }
         }).addTo(map);
       }
+
+      // ۳. مناطق چهارگانه (تحت مدیریت): مرز و داخل تماماً سبز
+      // این لایه روی لایه شکارممنوع می‌آید تا هم‌پوشانی‌های بختگان، دره‌باغ و بهرام‌گور/قطرویه تفکیک‌پذیر بمانند
+      const protData = await loadGeoJson(['protected.geojson', 'data/protected.geojson']);
+      if (protData) {
+        protectedLayer = L.geoJSON(protData, {
+          style: (f) => ({
+            color: '#15803d',
+            fillColor: '#22c55e', // داخل کاملاً سبز
+            fillOpacity: 0.60,
+            weight: 2.2
+          }),
+          onEachFeature: (feature, layer) => {
+            const name = getFeatureName(feature.properties);
+            const rData = getAreaRiskData(name);
+            const score = rData && rData.current ? rData.current.risk_score : 20;
+            const fwi = rData && rData.current ? rData.current.fwi : '—';
+            const risk = getRisk(score);
+
+            layer.bindPopup(`
+              <div style="font-family:'B Nazanin'; direction:rtl; text-align:right;">
+                <b style="color:#1b4332; font-size:15px;">${name}</b><br>
+                <small style="color:#666;">نوع: منطقه تحت مدیریت (چهارگانه)</small><hr style="margin:4px 0;">
+                <div>شاخص FLI: <b>${score}</b></div>
+                <div>شاخص جوی FWI: <b>${fwi}</b></div>
+                <div>طبقه خطر: <b style="color:${risk.color};">${risk.label}</b></div>
+              </div>
+            `);
+
+            layer.on('click', (e) => {
+              L.DomEvent.stopPropagation(e);
+              updateGauge(score, name);
+              highlightSelectedArea(layer, {
+                color: '#15803d',
+                fillColor: '#22c55e',
+                fillOpacity: 0.60,
+                weight: 2.2
+              });
+            });
+          }
+        }).addTo(map);
+        
+        // اطمینان از بالا بودن لایه چهارگانه نسبت به شکارممنوع
+        protectedLayer.bringToFront();
+      }
     }
 
     initLayers();
 
-    // مدیریت کلیک خارج از مناطق برای ریست کردن فریم
-    map.on('click', (e) => {
-      if (e.originalEvent.target.classList.contains('leaflet-container')) {
-        if (currentSelectedLayer && currentSelectedLayer.resetStyle) {
-          currentSelectedLayer.resetStyle();
-          currentSelectedLayer = null;
-        }
+    // کلیک روی فضای خالی نقشه جهت بازگردانی فریم
+    map.on('click', () => {
+      if (currentSelectedLayer && currentSelectedLayer.resetStyle) {
+        currentSelectedLayer.resetStyle();
+        currentSelectedLayer = null;
       }
     });
 
-    // مدیریت باز و بسته شدن دراپ‌داون لایه‌ها
     document.getElementById('layersBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       document.getElementById('layersMenu').classList.toggle('show');
@@ -595,18 +597,20 @@
       document.getElementById('layersMenu').classList.remove('show');
     });
 
-    // چرخاندن و سوییچ لایه‌ها با چک‌باکس
     document.getElementById('chkFars').addEventListener('change', (e) => {
       if (farsLayer) e.target.checked ? map.addLayer(farsLayer) : map.removeLayer(farsLayer);
     });
     document.getElementById('chkProtected').addEventListener('change', (e) => {
-      if (protectedLayer) e.target.checked ? map.addLayer(protectedLayer) : map.removeLayer(protectedLayer);
+      if (protectedLayer) {
+        e.target.checked ? map.addLayer(protectedLayer) : map.removeLayer(protectedLayer);
+        if (e.target.checked) protectedLayer.bringToFront();
+      }
     });
     document.getElementById('chkHunting').addEventListener('change', (e) => {
       if (huntingLayer) e.target.checked ? map.addLayer(huntingLayer) : map.removeLayer(huntingLayer);
+      if (protectedLayer && map.hasLayer(protectedLayer)) protectedLayer.bringToFront();
     });
 
-    // دکمه بازگشت به مرکز استان فارس
     document.getElementById('btnFit').addEventListener('click', () => {
       if (farsLayer) {
         map.fitBounds(farsLayer.getBounds(), { padding: [20, 20] });
@@ -622,22 +626,19 @@
       }
     });
 
-    // دکمه تغییر حالت پیش‌بینی (فردا / امروز)
-    let isTomorrow = false;
+    // سوییچ تاریخ پیش‌بینی
+    let dateIdx = 0;
     document.getElementById('btnTomorrow').addEventListener('click', () => {
       if (!forecastData || !forecastData.provincial_summary) return;
       const dates = Object.keys(forecastData.provincial_summary);
       if (dates.length < 2) return;
 
-      isTomorrow = !isTomorrow;
-      currentDateKey = isTomorrow ? dates[1] : dates[0];
-      document.getElementById('btnTomorrow').title = isTomorrow ? 'مشاهده پیش‌بینی امروز' : 'مشاهده پیش‌بینی فردا';
+      dateIdx = (dateIdx + 1) % dates.length;
+      currentDateKey = dates[dateIdx];
+      document.getElementById('lblForecastDate').textContent = formatJalali(currentDateKey);
       
       const pMean = forecastData.provincial_summary[currentDateKey].mean_risk;
-      updateGauge(pMean, `استان فارس (${isTomorrow ? 'فردا' : 'امروز'})`);
-
-      if (protectedLayer) protectedLayer.setStyle(protectedLayer.options.style);
-      if (huntingLayer) huntingLayer.setStyle(huntingLayer.options.style);
+      updateGauge(pMean, 'استان فارس');
     });
   </script>
 </body>
