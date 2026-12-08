@@ -1,8 +1,9 @@
 {
   "metadata": {
-    "generated_at": "2026-12-08T18:21:03.363611+03:30",
+    "generated_at": "2026-12-08T18:46:28.869386+03:30",
     "today": "2026-12-08",
     "tomorrow": "2026-12-09",
+    "jalali_tomorrow": "1405/09/18",
     "total_areas": 35
   },
   "areas": {
@@ -15,23 +16,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.14,
-          "risk_score": 14.14,
+          "fli": 12.42,
+          "risk_score": 12.42,
           "fuel_score": 0.307,
-          "topo_score": 1.0,
+          "topo_score": 0.726,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.14,
-          "risk_score": 14.14,
+          "fli": 12.42,
+          "risk_score": 12.42,
           "fuel_score": 0.307,
-          "topo_score": 1.0,
+          "topo_score": 0.726,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.14,
+      "fli": 12.42,
       "risk_label": "کم"
     },
     "منطقه حفاظت شده تنگ بستانک": {
@@ -43,23 +44,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.14,
-          "risk_score": 14.14,
+          "fli": 12.42,
+          "risk_score": 12.42,
           "fuel_score": 0.307,
-          "topo_score": 1.0,
+          "topo_score": 0.726,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.14,
-          "risk_score": 14.14,
+          "fli": 12.42,
+          "risk_score": 12.42,
           "fuel_score": 0.307,
-          "topo_score": 1.0,
+          "topo_score": 0.726,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.14,
+      "fli": 12.42,
       "risk_label": "کم"
     },
     "protected_2": {
@@ -71,23 +72,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.03,
-          "risk_score": 14.03,
+          "fli": 11.78,
+          "risk_score": 11.78,
           "fuel_score": 0.299,
-          "topo_score": 1.0,
+          "topo_score": 0.64,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.03,
-          "risk_score": 14.03,
+          "fli": 11.78,
+          "risk_score": 11.78,
           "fuel_score": 0.299,
-          "topo_score": 1.0,
+          "topo_score": 0.64,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.03,
+      "fli": 11.78,
       "risk_label": "کم"
     },
     "منطقه حفاظت شده میانجنگل فسا": {
@@ -99,23 +100,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.03,
-          "risk_score": 14.03,
+          "fli": 11.78,
+          "risk_score": 11.78,
           "fuel_score": 0.299,
-          "topo_score": 1.0,
+          "topo_score": 0.64,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.03,
-          "risk_score": 14.03,
+          "fli": 11.78,
+          "risk_score": 11.78,
           "fuel_score": 0.299,
-          "topo_score": 1.0,
+          "topo_score": 0.64,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.03,
+      "fli": 11.78,
       "risk_label": "کم"
     },
     "protected_3": {
@@ -127,23 +128,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 12.26,
-          "risk_score": 12.26,
+          "fli": 7.53,
+          "risk_score": 7.53,
           "fuel_score": 0.151,
-          "topo_score": 1.0,
+          "topo_score": 0.244,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 12.26,
-          "risk_score": 12.26,
+          "fli": 7.53,
+          "risk_score": 7.53,
           "fuel_score": 0.151,
-          "topo_score": 1.0,
+          "topo_score": 0.244,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 12.26,
+      "fli": 7.53,
       "risk_label": "کم"
     },
     "منطقه حفاظت شده هرمود": {
@@ -155,23 +156,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 12.26,
-          "risk_score": 12.26,
+          "fli": 7.53,
+          "risk_score": 7.53,
           "fuel_score": 0.151,
-          "topo_score": 1.0,
+          "topo_score": 0.244,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 12.26,
-          "risk_score": 12.26,
+          "fli": 7.53,
+          "risk_score": 7.53,
           "fuel_score": 0.151,
-          "topo_score": 1.0,
+          "topo_score": 0.244,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 12.26,
+      "fli": 7.53,
       "risk_label": "کم"
     },
     "protected_4": {
@@ -183,23 +184,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.17,
-          "risk_score": 14.17,
+          "fli": 13.02,
+          "risk_score": 13.02,
           "fuel_score": 0.31,
-          "topo_score": 1.0,
+          "topo_score": 0.816,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.17,
-          "risk_score": 14.17,
+          "fli": 13.02,
+          "risk_score": 13.02,
           "fuel_score": 0.31,
-          "topo_score": 1.0,
+          "topo_score": 0.816,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.17,
+      "fli": 13.02,
       "risk_label": "کم"
     },
     "منطقه حفاظت شده مارگون": {
@@ -211,23 +212,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.17,
-          "risk_score": 14.17,
+          "fli": 13.02,
+          "risk_score": 13.02,
           "fuel_score": 0.31,
-          "topo_score": 1.0,
+          "topo_score": 0.816,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.17,
-          "risk_score": 14.17,
+          "fli": 13.02,
+          "risk_score": 13.02,
           "fuel_score": 0.31,
-          "topo_score": 1.0,
+          "topo_score": 0.816,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.17,
+      "fli": 13.02,
       "risk_label": "کم"
     },
     "protected_5": {
@@ -239,23 +240,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 11.17,
-          "risk_score": 11.17,
+          "fli": 8.9,
+          "risk_score": 8.9,
           "fuel_score": 0.06,
-          "topo_score": 1.0,
+          "topo_score": 0.637,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 11.17,
-          "risk_score": 11.17,
+          "fli": 8.9,
+          "risk_score": 8.9,
           "fuel_score": 0.06,
-          "topo_score": 1.0,
+          "topo_score": 0.637,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 11.17,
+      "fli": 8.9,
       "risk_label": "کم"
     },
     "منطقه حفاظت شده بهرام گور": {
@@ -267,23 +268,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 11.17,
-          "risk_score": 11.17,
+          "fli": 8.9,
+          "risk_score": 8.9,
           "fuel_score": 0.06,
-          "topo_score": 1.0,
+          "topo_score": 0.637,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 11.17,
-          "risk_score": 11.17,
+          "fli": 8.9,
+          "risk_score": 8.9,
           "fuel_score": 0.06,
-          "topo_score": 1.0,
+          "topo_score": 0.637,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 11.17,
+      "fli": 8.9,
       "risk_label": "کم"
     },
     "protected_6": {
@@ -295,23 +296,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 10.97,
-          "risk_score": 10.97,
+          "fli": 8.7,
+          "risk_score": 8.7,
           "fuel_score": 0.043,
-          "topo_score": 1.0,
+          "topo_score": 0.638,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 10.97,
-          "risk_score": 10.97,
+          "fli": 8.7,
+          "risk_score": 8.7,
           "fuel_score": 0.043,
-          "topo_score": 1.0,
+          "topo_score": 0.638,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 10.97,
+      "fli": 8.7,
       "risk_label": "کم"
     },
     "پارک ملي قطرويه": {
@@ -323,23 +324,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 10.97,
-          "risk_score": 10.97,
+          "fli": 8.7,
+          "risk_score": 8.7,
           "fuel_score": 0.043,
-          "topo_score": 1.0,
+          "topo_score": 0.638,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 10.97,
-          "risk_score": 10.97,
+          "fli": 8.7,
+          "risk_score": 8.7,
           "fuel_score": 0.043,
-          "topo_score": 1.0,
+          "topo_score": 0.638,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 10.97,
+      "fli": 8.7,
       "risk_label": "کم"
     },
     "protected_7": {
@@ -351,23 +352,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 13.94,
-          "risk_score": 13.94,
+          "fli": 11.21,
+          "risk_score": 11.21,
           "fuel_score": 0.291,
-          "topo_score": 1.0,
+          "topo_score": 0.563,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 13.94,
-          "risk_score": 13.94,
+          "fli": 11.21,
+          "risk_score": 11.21,
           "fuel_score": 0.291,
-          "topo_score": 1.0,
+          "topo_score": 0.563,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 13.94,
+      "fli": 11.21,
       "risk_label": "کم"
     },
     "منطقه حفاظت شده ارژن و پريشان": {
@@ -379,23 +380,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 13.94,
-          "risk_score": 13.94,
+          "fli": 11.21,
+          "risk_score": 11.21,
           "fuel_score": 0.291,
-          "topo_score": 1.0,
+          "topo_score": 0.563,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 13.94,
-          "risk_score": 13.94,
+          "fli": 11.21,
+          "risk_score": 11.21,
           "fuel_score": 0.291,
-          "topo_score": 1.0,
+          "topo_score": 0.563,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 13.94,
+      "fli": 11.21,
       "risk_label": "کم"
     },
     "protected_8": {
@@ -407,23 +408,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 10.96,
-          "risk_score": 10.96,
+          "fli": 9.65,
+          "risk_score": 9.65,
           "fuel_score": 0.043,
-          "topo_score": 1.0,
+          "topo_score": 0.791,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 10.96,
-          "risk_score": 10.96,
+          "fli": 9.65,
+          "risk_score": 9.65,
           "fuel_score": 0.043,
-          "topo_score": 1.0,
+          "topo_score": 0.791,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 10.96,
+      "fli": 9.65,
       "risk_label": "کم"
     },
     "پناهگاه حيات وحش دره باغ": {
@@ -435,23 +436,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 10.96,
-          "risk_score": 10.96,
+          "fli": 9.65,
+          "risk_score": 9.65,
           "fuel_score": 0.043,
-          "topo_score": 1.0,
+          "topo_score": 0.791,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 10.96,
-          "risk_score": 10.96,
+          "fli": 9.65,
+          "risk_score": 9.65,
           "fuel_score": 0.043,
-          "topo_score": 1.0,
+          "topo_score": 0.791,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 10.96,
+      "fli": 9.65,
       "risk_label": "کم"
     },
     "protected_9": {
@@ -463,23 +464,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.18,
-          "risk_score": 14.18,
+          "fli": 12.33,
+          "risk_score": 12.33,
           "fuel_score": 0.311,
-          "topo_score": 1.0,
+          "topo_score": 0.704,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.18,
-          "risk_score": 14.18,
+          "fli": 12.33,
+          "risk_score": 12.33,
           "fuel_score": 0.311,
-          "topo_score": 1.0,
+          "topo_score": 0.704,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.18,
+      "fli": 12.33,
       "risk_label": "کم"
     },
     "منطقه حفاظت شده ماله گاله": {
@@ -491,23 +492,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.18,
-          "risk_score": 14.18,
+          "fli": 12.33,
+          "risk_score": 12.33,
           "fuel_score": 0.311,
-          "topo_score": 1.0,
+          "topo_score": 0.704,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.18,
-          "risk_score": 14.18,
+          "fli": 12.33,
+          "risk_score": 12.33,
           "fuel_score": 0.311,
-          "topo_score": 1.0,
+          "topo_score": 0.704,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.18,
+      "fli": 12.33,
       "risk_label": "کم"
     },
     "protected_10": {
@@ -519,23 +520,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.62,
-          "risk_score": 14.62,
+          "fli": 12.32,
+          "risk_score": 12.32,
           "fuel_score": 0.348,
-          "topo_score": 1.0,
+          "topo_score": 0.632,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.62,
-          "risk_score": 14.62,
+          "fli": 12.32,
+          "risk_score": 12.32,
           "fuel_score": 0.348,
-          "topo_score": 1.0,
+          "topo_score": 0.632,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.62,
+      "fli": 12.32,
       "risk_label": "کم"
     },
     "پارک ملی بمو": {
@@ -547,23 +548,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.62,
-          "risk_score": 14.62,
+          "fli": 12.32,
+          "risk_score": 12.32,
           "fuel_score": 0.348,
-          "topo_score": 1.0,
+          "topo_score": 0.632,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.62,
-          "risk_score": 14.62,
+          "fli": 12.32,
+          "risk_score": 12.32,
           "fuel_score": 0.348,
-          "topo_score": 1.0,
+          "topo_score": 0.632,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.62,
+      "fli": 12.32,
       "risk_label": "کم"
     },
     "protected_11": {
@@ -575,23 +576,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 12.05,
-          "risk_score": 12.05,
+          "fli": 9.36,
+          "risk_score": 9.36,
           "fuel_score": 0.134,
-          "topo_score": 1.0,
+          "topo_score": 0.568,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 12.05,
-          "risk_score": 12.05,
+          "fli": 9.36,
+          "risk_score": 9.36,
           "fuel_score": 0.134,
-          "topo_score": 1.0,
+          "topo_score": 0.568,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 12.05,
+      "fli": 9.36,
       "risk_label": "کم"
     },
     "پناهگاه حيات وحش بختگان": {
@@ -603,23 +604,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 12.05,
-          "risk_score": 12.05,
+          "fli": 9.36,
+          "risk_score": 9.36,
           "fuel_score": 0.134,
-          "topo_score": 1.0,
+          "topo_score": 0.568,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 12.05,
-          "risk_score": 12.05,
+          "fli": 9.36,
+          "risk_score": 9.36,
           "fuel_score": 0.134,
-          "topo_score": 1.0,
+          "topo_score": 0.568,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 12.05,
+      "fli": 9.36,
       "risk_label": "کم"
     },
     "protected_12": {
@@ -631,23 +632,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 11.16,
-          "risk_score": 11.16,
+          "fli": 8.28,
+          "risk_score": 8.28,
           "fuel_score": 0.059,
-          "topo_score": 1.0,
+          "topo_score": 0.54,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 11.16,
-          "risk_score": 11.16,
+          "fli": 8.28,
+          "risk_score": 8.28,
           "fuel_score": 0.059,
-          "topo_score": 1.0,
+          "topo_score": 0.54,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 11.16,
+      "fli": 8.28,
       "risk_label": "کم"
     },
     "پارک ملي بختگان": {
@@ -659,23 +660,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 11.16,
-          "risk_score": 11.16,
+          "fli": 8.28,
+          "risk_score": 8.28,
           "fuel_score": 0.059,
-          "topo_score": 1.0,
+          "topo_score": 0.54,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 11.16,
-          "risk_score": 11.16,
+          "fli": 8.28,
+          "risk_score": 8.28,
           "fuel_score": 0.059,
-          "topo_score": 1.0,
+          "topo_score": 0.54,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 11.16,
+      "fli": 8.28,
       "risk_label": "کم"
     },
     "protected_13": {
@@ -687,23 +688,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 13.78,
-          "risk_score": 13.78,
+          "fli": 13.47,
+          "risk_score": 13.47,
           "fuel_score": 0.278,
-          "topo_score": 1.0,
+          "topo_score": 0.95,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 13.78,
-          "risk_score": 13.78,
+          "fli": 13.47,
+          "risk_score": 13.47,
           "fuel_score": 0.278,
-          "topo_score": 1.0,
+          "topo_score": 0.95,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 13.78,
+      "fli": 13.47,
       "risk_label": "کم"
     },
     "منطقه حفاظت شده برم فیروز": {
@@ -715,23 +716,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 13.78,
-          "risk_score": 13.78,
+          "fli": 13.47,
+          "risk_score": 13.47,
           "fuel_score": 0.278,
-          "topo_score": 1.0,
+          "topo_score": 0.95,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 13.78,
-          "risk_score": 13.78,
+          "fli": 13.47,
+          "risk_score": 13.47,
           "fuel_score": 0.278,
-          "topo_score": 1.0,
+          "topo_score": 0.95,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 13.78,
+      "fli": 13.47,
       "risk_label": "کم"
     },
     "protected_14": {
@@ -743,23 +744,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.33,
-          "risk_score": 14.33,
+          "fli": 12.94,
+          "risk_score": 12.94,
           "fuel_score": 0.323,
-          "topo_score": 1.0,
+          "topo_score": 0.778,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.33,
-          "risk_score": 14.33,
+          "fli": 12.94,
+          "risk_score": 12.94,
           "fuel_score": 0.323,
-          "topo_score": 1.0,
+          "topo_score": 0.778,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.33,
+      "fli": 12.94,
       "risk_label": "کم"
     },
     "منطقه حفاظت شده تنگ سرخ و کوه قلات": {
@@ -771,23 +772,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.33,
-          "risk_score": 14.33,
+          "fli": 12.94,
+          "risk_score": 12.94,
           "fuel_score": 0.323,
-          "topo_score": 1.0,
+          "topo_score": 0.778,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.33,
-          "risk_score": 14.33,
+          "fli": 12.94,
+          "risk_score": 12.94,
           "fuel_score": 0.323,
-          "topo_score": 1.0,
+          "topo_score": 0.778,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.33,
+      "fli": 12.94,
       "risk_label": "کم"
     },
     "hunting_1": {
@@ -799,23 +800,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 15.7,
-          "risk_score": 15.7,
+          "fli": 14.26,
+          "risk_score": 14.26,
           "fuel_score": 0.437,
-          "topo_score": 1.0,
+          "topo_score": 0.77,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 15.7,
-          "risk_score": 15.7,
+          "fli": 14.26,
+          "risk_score": 14.26,
           "fuel_score": 0.437,
-          "topo_score": 1.0,
+          "topo_score": 0.77,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 15.7,
+      "fli": 14.26,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع کوه خرسي": {
@@ -827,23 +828,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 15.7,
-          "risk_score": 15.7,
+          "fli": 14.26,
+          "risk_score": 14.26,
           "fuel_score": 0.437,
-          "topo_score": 1.0,
+          "topo_score": 0.77,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 15.7,
-          "risk_score": 15.7,
+          "fli": 14.26,
+          "risk_score": 14.26,
           "fuel_score": 0.437,
-          "topo_score": 1.0,
+          "topo_score": 0.77,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 15.7,
+      "fli": 14.26,
       "risk_label": "کم"
     },
     "hunting_2": {
@@ -855,23 +856,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.47,
-          "risk_score": 14.47,
+          "fli": 12.18,
+          "risk_score": 12.18,
           "fuel_score": 0.335,
-          "topo_score": 1.0,
+          "topo_score": 0.633,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.47,
-          "risk_score": 14.47,
+          "fli": 12.18,
+          "risk_score": 12.18,
           "fuel_score": 0.335,
-          "topo_score": 1.0,
+          "topo_score": 0.633,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.47,
+      "fli": 12.18,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع پادنا": {
@@ -883,23 +884,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.47,
-          "risk_score": 14.47,
+          "fli": 12.18,
+          "risk_score": 12.18,
           "fuel_score": 0.335,
-          "topo_score": 1.0,
+          "topo_score": 0.633,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.47,
-          "risk_score": 14.47,
+          "fli": 12.18,
+          "risk_score": 12.18,
           "fuel_score": 0.335,
-          "topo_score": 1.0,
+          "topo_score": 0.633,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.47,
+      "fli": 12.18,
       "risk_label": "کم"
     },
     "hunting_3": {
@@ -911,23 +912,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 11.45,
-          "risk_score": 11.45,
+          "fli": 9.63,
+          "risk_score": 9.63,
           "fuel_score": 0.083,
-          "topo_score": 1.0,
+          "topo_score": 0.71,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 11.45,
-          "risk_score": 11.45,
+          "fli": 9.63,
+          "risk_score": 9.63,
           "fuel_score": 0.083,
-          "topo_score": 1.0,
+          "topo_score": 0.71,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 11.45,
+      "fli": 9.63,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع دره باغ": {
@@ -939,23 +940,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 11.45,
-          "risk_score": 11.45,
+          "fli": 9.63,
+          "risk_score": 9.63,
           "fuel_score": 0.083,
-          "topo_score": 1.0,
+          "topo_score": 0.71,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 11.45,
-          "risk_score": 11.45,
+          "fli": 9.63,
+          "risk_score": 9.63,
           "fuel_score": 0.083,
-          "topo_score": 1.0,
+          "topo_score": 0.71,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 11.45,
+      "fli": 9.63,
       "risk_label": "کم"
     },
     "hunting_4": {
@@ -967,23 +968,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 13.61,
-          "risk_score": 13.61,
+          "fli": 9.34,
+          "risk_score": 9.34,
           "fuel_score": 0.263,
-          "topo_score": 1.0,
+          "topo_score": 0.318,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 13.61,
-          "risk_score": 13.61,
+          "fli": 9.34,
+          "risk_score": 9.34,
           "fuel_score": 0.263,
-          "topo_score": 1.0,
+          "topo_score": 0.318,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 13.61,
+      "fli": 9.34,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع کوه دراء": {
@@ -995,23 +996,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 13.61,
-          "risk_score": 13.61,
+          "fli": 9.34,
+          "risk_score": 9.34,
           "fuel_score": 0.263,
-          "topo_score": 1.0,
+          "topo_score": 0.318,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 13.61,
-          "risk_score": 13.61,
+          "fli": 9.34,
+          "risk_score": 9.34,
           "fuel_score": 0.263,
-          "topo_score": 1.0,
+          "topo_score": 0.318,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 13.61,
+      "fli": 9.34,
       "risk_label": "کم"
     },
     "hunting_5": {
@@ -1023,23 +1024,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.0,
-          "risk_score": 14.0,
+          "fli": 12.05,
+          "risk_score": 12.05,
           "fuel_score": 0.296,
-          "topo_score": 1.0,
+          "topo_score": 0.688,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.0,
-          "risk_score": 14.0,
+          "fli": 12.05,
+          "risk_score": 12.05,
           "fuel_score": 0.296,
-          "topo_score": 1.0,
+          "topo_score": 0.688,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.0,
+      "fli": 12.05,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع خرمنکوه": {
@@ -1051,23 +1052,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.0,
-          "risk_score": 14.0,
+          "fli": 12.05,
+          "risk_score": 12.05,
           "fuel_score": 0.296,
-          "topo_score": 1.0,
+          "topo_score": 0.688,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.0,
-          "risk_score": 14.0,
+          "fli": 12.05,
+          "risk_score": 12.05,
           "fuel_score": 0.296,
-          "topo_score": 1.0,
+          "topo_score": 0.688,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.0,
+      "fli": 12.05,
       "risk_label": "کم"
     },
     "hunting_6": {
@@ -1079,23 +1080,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 15.65,
-          "risk_score": 15.65,
+          "fli": 13.39,
+          "risk_score": 13.39,
           "fuel_score": 0.433,
-          "topo_score": 1.0,
+          "topo_score": 0.639,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 15.65,
-          "risk_score": 15.65,
+          "fli": 13.39,
+          "risk_score": 13.39,
           "fuel_score": 0.433,
-          "topo_score": 1.0,
+          "topo_score": 0.639,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 15.65,
+      "fli": 13.39,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع مل بلند": {
@@ -1107,23 +1108,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 15.65,
-          "risk_score": 15.65,
+          "fli": 13.39,
+          "risk_score": 13.39,
           "fuel_score": 0.433,
-          "topo_score": 1.0,
+          "topo_score": 0.639,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 15.65,
-          "risk_score": 15.65,
+          "fli": 13.39,
+          "risk_score": 13.39,
           "fuel_score": 0.433,
-          "topo_score": 1.0,
+          "topo_score": 0.639,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 15.65,
+      "fli": 13.39,
       "risk_label": "کم"
     },
     "hunting_7": {
@@ -1135,23 +1136,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 13.44,
-          "risk_score": 13.44,
+          "fli": 9.15,
+          "risk_score": 9.15,
           "fuel_score": 0.249,
-          "topo_score": 1.0,
+          "topo_score": 0.314,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 13.44,
-          "risk_score": 13.44,
+          "fli": 9.15,
+          "risk_score": 9.15,
           "fuel_score": 0.249,
-          "topo_score": 1.0,
+          "topo_score": 0.314,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 13.44,
+      "fli": 9.15,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع دالان": {
@@ -1163,23 +1164,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 13.44,
-          "risk_score": 13.44,
+          "fli": 9.15,
+          "risk_score": 9.15,
           "fuel_score": 0.249,
-          "topo_score": 1.0,
+          "topo_score": 0.314,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 13.44,
-          "risk_score": 13.44,
+          "fli": 9.15,
+          "risk_score": 9.15,
           "fuel_score": 0.249,
-          "topo_score": 1.0,
+          "topo_score": 0.314,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 13.44,
+      "fli": 9.15,
       "risk_label": "کم"
     },
     "hunting_8": {
@@ -1191,23 +1192,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 11.79,
-          "risk_score": 11.79,
+          "fli": 10.15,
+          "risk_score": 10.15,
           "fuel_score": 0.112,
-          "topo_score": 1.0,
+          "topo_score": 0.737,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 11.79,
-          "risk_score": 11.79,
+          "fli": 10.15,
+          "risk_score": 10.15,
           "fuel_score": 0.112,
-          "topo_score": 1.0,
+          "topo_score": 0.737,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 11.79,
+      "fli": 10.15,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع توت سياه": {
@@ -1219,23 +1220,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 11.79,
-          "risk_score": 11.79,
+          "fli": 10.15,
+          "risk_score": 10.15,
           "fuel_score": 0.112,
-          "topo_score": 1.0,
+          "topo_score": 0.737,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 11.79,
-          "risk_score": 11.79,
+          "fli": 10.15,
+          "risk_score": 10.15,
           "fuel_score": 0.112,
-          "topo_score": 1.0,
+          "topo_score": 0.737,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 11.79,
+      "fli": 10.15,
       "risk_label": "کم"
     },
     "hunting_9": {
@@ -1247,23 +1248,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 11.05,
-          "risk_score": 11.05,
+          "fli": 7.86,
+          "risk_score": 7.86,
           "fuel_score": 0.05,
-          "topo_score": 1.0,
+          "topo_score": 0.49,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 11.05,
-          "risk_score": 11.05,
+          "fli": 7.86,
+          "risk_score": 7.86,
           "fuel_score": 0.05,
-          "topo_score": 1.0,
+          "topo_score": 0.49,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 11.05,
+      "fli": 7.86,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع مهارلو": {
@@ -1275,23 +1276,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 11.05,
-          "risk_score": 11.05,
+          "fli": 7.86,
+          "risk_score": 7.86,
           "fuel_score": 0.05,
-          "topo_score": 1.0,
+          "topo_score": 0.49,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 11.05,
-          "risk_score": 11.05,
+          "fli": 7.86,
+          "risk_score": 7.86,
           "fuel_score": 0.05,
-          "topo_score": 1.0,
+          "topo_score": 0.49,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 11.05,
+      "fli": 7.86,
       "risk_label": "کم"
     },
     "hunting_10": {
@@ -1303,23 +1304,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 13.83,
-          "risk_score": 13.83,
+          "fli": 12.44,
+          "risk_score": 12.44,
           "fuel_score": 0.281,
-          "topo_score": 1.0,
+          "topo_score": 0.778,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 13.83,
-          "risk_score": 13.83,
+          "fli": 12.44,
+          "risk_score": 12.44,
           "fuel_score": 0.281,
-          "topo_score": 1.0,
+          "topo_score": 0.778,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 13.83,
+      "fli": 12.44,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع روشن کوه": {
@@ -1331,23 +1332,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 13.83,
-          "risk_score": 13.83,
+          "fli": 12.44,
+          "risk_score": 12.44,
           "fuel_score": 0.281,
-          "topo_score": 1.0,
+          "topo_score": 0.778,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 13.83,
-          "risk_score": 13.83,
+          "fli": 12.44,
+          "risk_score": 12.44,
           "fuel_score": 0.281,
-          "topo_score": 1.0,
+          "topo_score": 0.778,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 13.83,
+      "fli": 12.44,
       "risk_label": "کم"
     },
     "hunting_11": {
@@ -1359,23 +1360,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.46,
-          "risk_score": 14.46,
+          "fli": 11.44,
+          "risk_score": 11.44,
           "fuel_score": 0.334,
-          "topo_score": 1.0,
+          "topo_score": 0.517,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.46,
-          "risk_score": 14.46,
+          "fli": 11.44,
+          "risk_score": 11.44,
           "fuel_score": 0.334,
-          "topo_score": 1.0,
+          "topo_score": 0.517,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.46,
+      "fli": 11.44,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع کوه گورم": {
@@ -1387,23 +1388,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 14.46,
-          "risk_score": 14.46,
+          "fli": 11.44,
+          "risk_score": 11.44,
           "fuel_score": 0.334,
-          "topo_score": 1.0,
+          "topo_score": 0.517,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 14.46,
-          "risk_score": 14.46,
+          "fli": 11.44,
+          "risk_score": 11.44,
           "fuel_score": 0.334,
-          "topo_score": 1.0,
+          "topo_score": 0.517,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 14.46,
+      "fli": 11.44,
       "risk_label": "کم"
     },
     "hunting_12": {
@@ -1415,23 +1416,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 13.83,
-          "risk_score": 13.83,
+          "fli": 11.54,
+          "risk_score": 11.54,
           "fuel_score": 0.282,
-          "topo_score": 1.0,
+          "topo_score": 0.633,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 13.83,
-          "risk_score": 13.83,
+          "fli": 11.54,
+          "risk_score": 11.54,
           "fuel_score": 0.282,
-          "topo_score": 1.0,
+          "topo_score": 0.633,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 13.83,
+      "fli": 11.54,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع کوهستان": {
@@ -1443,23 +1444,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 13.83,
-          "risk_score": 13.83,
+          "fli": 11.54,
+          "risk_score": 11.54,
           "fuel_score": 0.282,
-          "topo_score": 1.0,
+          "topo_score": 0.633,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 13.83,
-          "risk_score": 13.83,
+          "fli": 11.54,
+          "risk_score": 11.54,
           "fuel_score": 0.282,
-          "topo_score": 1.0,
+          "topo_score": 0.633,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 13.83,
+      "fli": 11.54,
       "risk_label": "کم"
     },
     "hunting_13": {
@@ -1471,23 +1472,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 12.06,
-          "risk_score": 12.06,
+          "fli": 7.66,
+          "risk_score": 7.66,
           "fuel_score": 0.135,
-          "topo_score": 1.0,
+          "topo_score": 0.296,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 12.06,
-          "risk_score": 12.06,
+          "fli": 7.66,
+          "risk_score": 7.66,
           "fuel_score": 0.135,
-          "topo_score": 1.0,
+          "topo_score": 0.296,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 12.06,
+      "fli": 7.66,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع چاه نفت": {
@@ -1499,23 +1500,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 12.06,
-          "risk_score": 12.06,
+          "fli": 7.66,
+          "risk_score": 7.66,
           "fuel_score": 0.135,
-          "topo_score": 1.0,
+          "topo_score": 0.296,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 12.06,
-          "risk_score": 12.06,
+          "fli": 7.66,
+          "risk_score": 7.66,
           "fuel_score": 0.135,
-          "topo_score": 1.0,
+          "topo_score": 0.296,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 12.06,
+      "fli": 7.66,
       "risk_label": "کم"
     },
     "hunting_14": {
@@ -1527,23 +1528,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 12.56,
-          "risk_score": 12.56,
+          "fli": 8.55,
+          "risk_score": 8.55,
           "fuel_score": 0.176,
-          "topo_score": 1.0,
+          "topo_score": 0.359,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 12.56,
-          "risk_score": 12.56,
+          "fli": 8.55,
+          "risk_score": 8.55,
           "fuel_score": 0.176,
-          "topo_score": 1.0,
+          "topo_score": 0.359,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 12.56,
+      "fli": 8.55,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع مزايجان": {
@@ -1555,23 +1556,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 12.56,
-          "risk_score": 12.56,
+          "fli": 8.55,
+          "risk_score": 8.55,
           "fuel_score": 0.176,
-          "topo_score": 1.0,
+          "topo_score": 0.359,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 12.56,
-          "risk_score": 12.56,
+          "fli": 8.55,
+          "risk_score": 8.55,
           "fuel_score": 0.176,
-          "topo_score": 1.0,
+          "topo_score": 0.359,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 12.56,
+      "fli": 8.55,
       "risk_label": "کم"
     },
     "hunting_15": {
@@ -1583,23 +1584,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 16.39,
-          "risk_score": 16.39,
+          "fli": 14.62,
+          "risk_score": 14.62,
           "fuel_score": 0.495,
-          "topo_score": 1.0,
+          "topo_score": 0.716,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 16.39,
-          "risk_score": 16.39,
+          "fli": 14.62,
+          "risk_score": 14.62,
           "fuel_score": 0.495,
-          "topo_score": 1.0,
+          "topo_score": 0.716,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 16.39,
+      "fli": 14.62,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع کوه سياه": {
@@ -1611,23 +1612,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 16.39,
-          "risk_score": 16.39,
+          "fli": 14.62,
+          "risk_score": 14.62,
           "fuel_score": 0.495,
-          "topo_score": 1.0,
+          "topo_score": 0.716,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 16.39,
-          "risk_score": 16.39,
+          "fli": 14.62,
+          "risk_score": 14.62,
           "fuel_score": 0.495,
-          "topo_score": 1.0,
+          "topo_score": 0.716,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 16.39,
+      "fli": 14.62,
       "risk_label": "کم"
     },
     "hunting_16": {
@@ -1639,23 +1640,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 12.79,
-          "risk_score": 12.79,
+          "fli": 8.01,
+          "risk_score": 8.01,
           "fuel_score": 0.195,
-          "topo_score": 1.0,
+          "topo_score": 0.235,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 12.79,
-          "risk_score": 12.79,
+          "fli": 8.01,
+          "risk_score": 8.01,
           "fuel_score": 0.195,
-          "topo_score": 1.0,
+          "topo_score": 0.235,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 12.79,
+      "fli": 8.01,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع کوه هوا": {
@@ -1667,23 +1668,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 12.79,
-          "risk_score": 12.79,
+          "fli": 8.01,
+          "risk_score": 8.01,
           "fuel_score": 0.195,
-          "topo_score": 1.0,
+          "topo_score": 0.235,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 12.79,
-          "risk_score": 12.79,
+          "fli": 8.01,
+          "risk_score": 8.01,
           "fuel_score": 0.195,
-          "topo_score": 1.0,
+          "topo_score": 0.235,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 12.79,
+      "fli": 8.01,
       "risk_label": "کم"
     },
     "hunting_17": {
@@ -1695,23 +1696,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 12.52,
-          "risk_score": 12.52,
+          "fli": 11.6,
+          "risk_score": 11.6,
           "fuel_score": 0.173,
-          "topo_score": 1.0,
+          "topo_score": 0.852,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 12.52,
-          "risk_score": 12.52,
+          "fli": 11.6,
+          "risk_score": 11.6,
           "fuel_score": 0.173,
-          "topo_score": 1.0,
+          "topo_score": 0.852,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 12.52,
+      "fli": 11.6,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع بصيران": {
@@ -1723,23 +1724,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 12.52,
-          "risk_score": 12.52,
+          "fli": 11.6,
+          "risk_score": 11.6,
           "fuel_score": 0.173,
-          "topo_score": 1.0,
+          "topo_score": 0.852,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 12.52,
-          "risk_score": 12.52,
+          "fli": 11.6,
+          "risk_score": 11.6,
           "fuel_score": 0.173,
-          "topo_score": 1.0,
+          "topo_score": 0.852,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 12.52,
+      "fli": 11.6,
       "risk_label": "کم"
     },
     "hunting_18": {
@@ -1751,23 +1752,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 13.59,
-          "risk_score": 13.59,
+          "fli": 9.27,
+          "risk_score": 9.27,
           "fuel_score": 0.262,
-          "topo_score": 1.0,
+          "topo_score": 0.309,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 13.59,
-          "risk_score": 13.59,
+          "fli": 9.27,
+          "risk_score": 9.27,
           "fuel_score": 0.262,
-          "topo_score": 1.0,
+          "topo_score": 0.309,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 13.59,
+      "fli": 9.27,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع بناب": {
@@ -1779,23 +1780,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 13.59,
-          "risk_score": 13.59,
+          "fli": 9.27,
+          "risk_score": 9.27,
           "fuel_score": 0.262,
-          "topo_score": 1.0,
+          "topo_score": 0.309,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 13.59,
-          "risk_score": 13.59,
+          "fli": 9.27,
+          "risk_score": 9.27,
           "fuel_score": 0.262,
-          "topo_score": 1.0,
+          "topo_score": 0.309,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 13.59,
+      "fli": 9.27,
       "risk_label": "کم"
     },
     "hunting_19": {
@@ -1807,23 +1808,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 15.12,
-          "risk_score": 15.12,
+          "fli": 12.68,
+          "risk_score": 12.68,
           "fuel_score": 0.389,
-          "topo_score": 1.0,
+          "topo_score": 0.611,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 15.12,
-          "risk_score": 15.12,
+          "fli": 12.68,
+          "risk_score": 12.68,
           "fuel_score": 0.389,
-          "topo_score": 1.0,
+          "topo_score": 0.611,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 15.12,
+      "fli": 12.68,
       "risk_label": "کم"
     },
     "منطقه شکار ممن.ع آق جلو": {
@@ -1835,23 +1836,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 15.12,
-          "risk_score": 15.12,
+          "fli": 12.68,
+          "risk_score": 12.68,
           "fuel_score": 0.389,
-          "topo_score": 1.0,
+          "topo_score": 0.611,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 15.12,
-          "risk_score": 15.12,
+          "fli": 12.68,
+          "risk_score": 12.68,
           "fuel_score": 0.389,
-          "topo_score": 1.0,
+          "topo_score": 0.611,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 15.12,
+      "fli": 12.68,
       "risk_label": "کم"
     },
     "hunting_20": {
@@ -1863,23 +1864,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 13.82,
-          "risk_score": 13.82,
+          "fli": 12.15,
+          "risk_score": 12.15,
           "fuel_score": 0.281,
-          "topo_score": 1.0,
+          "topo_score": 0.732,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 13.82,
-          "risk_score": 13.82,
+          "fli": 12.15,
+          "risk_score": 12.15,
           "fuel_score": 0.281,
-          "topo_score": 1.0,
+          "topo_score": 0.732,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 13.82,
+      "fli": 12.15,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع کوه خم": {
@@ -1891,23 +1892,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 13.82,
-          "risk_score": 13.82,
+          "fli": 12.15,
+          "risk_score": 12.15,
           "fuel_score": 0.281,
-          "topo_score": 1.0,
+          "topo_score": 0.732,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 13.82,
-          "risk_score": 13.82,
+          "fli": 12.15,
+          "risk_score": 12.15,
           "fuel_score": 0.281,
-          "topo_score": 1.0,
+          "topo_score": 0.732,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 13.82,
+      "fli": 12.15,
       "risk_label": "کم"
     },
     "hunting_21": {
@@ -1919,23 +1920,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 11.11,
-          "risk_score": 11.11,
+          "fli": 9.31,
+          "risk_score": 9.31,
           "fuel_score": 0.055,
-          "topo_score": 1.0,
+          "topo_score": 0.713,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 11.11,
-          "risk_score": 11.11,
+          "fli": 9.31,
+          "risk_score": 9.31,
           "fuel_score": 0.055,
-          "topo_score": 1.0,
+          "topo_score": 0.713,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 11.11,
+      "fli": 9.31,
       "risk_label": "کم"
     },
     "منطقه شکار ممنوع شیکوه": {
@@ -1947,23 +1948,23 @@
       "forecast": {
         "2026-12-08": {
           "fwi": 12.0,
-          "fli": 11.11,
-          "risk_score": 11.11,
+          "fli": 9.31,
+          "risk_score": 9.31,
           "fuel_score": 0.055,
-          "topo_score": 1.0,
+          "topo_score": 0.713,
           "risk_label": "کم"
         },
         "2026-12-09": {
           "fwi": 12.0,
-          "fli": 11.11,
-          "risk_score": 11.11,
+          "fli": 9.31,
+          "risk_score": 9.31,
           "fuel_score": 0.055,
-          "topo_score": 1.0,
+          "topo_score": 0.713,
           "risk_label": "کم"
         }
       },
       "fwi": 12.0,
-      "fli": 11.11,
+      "fli": 9.31,
       "risk_label": "کم"
     }
   }
