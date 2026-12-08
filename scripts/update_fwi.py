@@ -1,13 +1,7 @@
 #!/usr/bin/env python3
 """
 FIRIS-CORE - Integrated Fire Danger Calculation Engine
-Calculates Fire Danger (FLI) using AHP/WLC:
-FLI = (0.35 * FWI) + (0.40 * Fuel * 30) + (0.25 * Topo * 25)
-
-Generates:
-1. data/fars_fwi_forecast.json (Full JSON with fli & fwi keys for today/tomorrow)
-2. data/fars_fwi_forecast.csv  (Single-row per area for forecast)
-3. data/firis_report.xlsx      (Excel report generated if openpyxl is installed)
+Calculates Fire Danger (FLI) using AHP/WLC
 """
 
 import csv
@@ -17,6 +11,7 @@ import os
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
+import jdatetime  # کتابخانه برای تبدیل تاریخ میلادی به شمسی
 
 import geopandas as gpd
 import numpy as np
@@ -55,6 +50,13 @@ def parse_target_date():
         return date.fromisoformat(raw)
     return now_tehran().date()
 
+def gregorian_to_jalali_str(d_in):
+    """تبدیل تاریخ میلادی به رشته شمسی (YYYY/MM/DD)"""
+    if isinstance(d_in, str):
+        d_in = date.fromisoformat(d_in)
+    j_date = jdatetime.date.fromgregorian(date=d_in)
+    return j_date.strftime("%Y/%m/%d")
+
 def get_risk_label(score):
     if score is None:
         return "داده ناموجود"
@@ -71,6 +73,7 @@ def get_risk_label(score):
 
 def normalize_raster_mean(values):
     mean_val = float(np.mean(values, dtype=np.float64))
+    # اگر مقادیر رستر در بازه 0 تا 100 هستند، به بازه 0 تا 1 نرمال‌سازی شوند
     if mean_val > 1.0:
         mean_val /= 100.0
     return max(0.0, min(mean_val, 1.0))
@@ -202,7 +205,7 @@ def build_excel_report_safe(all_areas_data, today_str, tomorrow_str):
         from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
         from openpyxl.utils import get_column_letter
     except ImportError:
-        print("اطلاع: openpyxl نصب نیست. تولید فایل اکسل رد شد (فایل‌های JSON و CSV با موفقیت ساخته شدند).")
+        print("اطلاع: openpyxl نصب نیست. تولید فایل اکسل رد شد.")
         return
 
     wb = openpyxl.Workbook()
@@ -223,8 +226,11 @@ def build_excel_report_safe(all_areas_data, today_str, tomorrow_str):
     all_risks = [a["forecast"][tomorrow_str]["fli"] for a in all_areas_data]
     mean_fli = round(sum(all_risks) / len(all_risks), 2) if all_risks else 15.0
 
+    # تبدیل تاریخ‌ها به شمسی برای درج در اکسل
+    jalali_tomorrow = gregorian_to_jalali_str(tomorrow_str)
+
     summary_rows = [
-        ("تاریخ پیش‌بینی", tomorrow_str),
+        ("تاریخ پیش‌بینی (شمسی)", jalali_tomorrow),
         ("فایل FLI", f"fli_fars_{tomorrow_str}.tif"),
         ("سیستم مختصات", "EPSG:4326"),
         ("تعداد مناطق پردازش‌شده", len(all_areas_data)),
@@ -319,7 +325,6 @@ def main():
 
     with requests.Session() as session:
         for idx, area in enumerate(all_areas, 1):
-            print(f"[{idx}/{len(all_areas)}] پردازش: {area['name']}")
             fuel_s, topo_s, v_count = extract_area_scores(area["geometry"])
             series, _ = request_point_series(session, area["lon"], area["lat"], today, tomorrow)
             s_map = {item["date"]: item["fwi"] for item in series}
@@ -357,6 +362,7 @@ def main():
 
             csv_rows.append({
                 "date": d_tomorrow,
+                "jalali_date": gregorian_to_jalali_str(d_tomorrow),
                 "area_id": area["feature_id"],
                 "area_name": area["name"],
                 "area_type": area_obj["type_fa"],
@@ -372,6 +378,7 @@ def main():
             "generated_at": now_tehran().isoformat(),
             "today": d_today,
             "tomorrow": d_tomorrow,
+            "jalali_tomorrow": gregorian_to_jalali_str(d_tomorrow),
             "total_areas": len(all_areas),
         },
         "areas": json_areas_map,
@@ -379,16 +386,14 @@ def main():
 
     with open(JSON_OUTPUT, "w", encoding="utf-8") as f:
         json.dump(json_final, f, ensure_ascii=False, indent=2)
-    print(f"فایل JSON با موفقیت ذخیره شد: {JSON_OUTPUT}")
 
     with open(CSV_OUTPUT, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(
             f,
-            fieldnames=["date", "area_id", "area_name", "area_type", "fwi", "fuel_score", "topo_score", "final_risk", "وضعیت خطر"],
+            fieldnames=["date", "jalali_date", "area_id", "area_name", "area_type", "fwi", "fuel_score", "topo_score", "final_risk", "وضعیت خطر"],
         )
         writer.writeheader()
         writer.writerows(csv_rows)
-    print(f"فایل CSV با موفقیت ذخیره شد: {CSV_OUTPUT}")
 
     build_excel_report_safe(processed_areas, d_today, d_tomorrow)
 
