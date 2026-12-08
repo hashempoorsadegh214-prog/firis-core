@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 FIRIS-CORE - Integrated Fire Danger Calculation Engine
-Calculates Fire Danger (FLI) using AHP/WLC
+Calculates Fire Danger (FLI) using AHP/WLC:
+FLI = (0.35 * FWI) + (0.40 * Fuel * 30) + (0.25 * Topo * 25)
 """
 
 import csv
@@ -11,7 +12,6 @@ import os
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
-import jdatetime  # کتابخانه برای تبدیل تاریخ میلادی به شمسی
 
 import geopandas as gpd
 import numpy as np
@@ -26,6 +26,7 @@ from shapely.geometry import mapping
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 STATIC_DIR = DATA_DIR / "static"
+REPORT_DIR = DATA_DIR / "report"
 
 PROTECTED_FILE = ROOT / "protected.geojson"
 HUNTING_FILE = ROOT / "hunting.geojson"
@@ -35,11 +36,36 @@ TOPO_RASTER = STATIC_DIR / "topo.tif"
 JSON_OUTPUT = DATA_DIR / "fars_fwi_forecast.json"
 CSV_OUTPUT = DATA_DIR / "fars_fwi_forecast.csv"
 EXCEL_OUTPUT = DATA_DIR / "firis_report.xlsx"
+EXCEL_REPORT_OUTPUT = REPORT_DIR / "firis_report.xlsx"
 
 API_URL = "https://api.effis.emergency.copernicus.eu/rest/2/burntareas/charts/wms"
 TIMEZONE = ZoneInfo("Asia/Tehran")
 
 WEIGHTS = {"fwi": 0.35, "fuel": 0.40, "topo": 0.25}
+
+def gregorian_to_jalali(gy, gm, gd):
+    """تبدیل دقیق ریاضی تاریخ میلادی به هجری شمسی بدون وابستگی به پکیج خارجی"""
+    g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
+    gy2 = gy - 1600 if gm > 2 else gy - 1601
+    days = 365 * (gy - 1600) + int((gy2 + 3) / 4) - int((gy2 + 99) / 100) + int((gy2 + 399) / 400) - 80 + gd + g_d_m[gm - 1]
+    jy = 979 + 33 * int(days / 12053)
+    days %= 12053
+    jy += 4 * int(days / 1461)
+    days %= 1461
+    if days > 365:
+        jy += int((days - 1) / 365)
+        days = (days - 1) % 365
+    if days < 186:
+        jm = 1 + int(days / 31)
+        jd = 1 + (days % 31)
+    else:
+        jm = 7 + int((days - 186) / 30)
+        jd = 1 + ((days - 186) % 30)
+    return f"{jy:04d}/{jm:02d}/{jd:02d}"
+
+def get_jalali_str(iso_date_str):
+    parts = [int(p) for p in iso_date_str.split("-")]
+    return gregorian_to_jalali(parts[0], parts[1], parts[2])
 
 def now_tehran():
     return datetime.now(TIMEZONE)
@@ -49,13 +75,6 @@ def parse_target_date():
     if raw:
         return date.fromisoformat(raw)
     return now_tehran().date()
-
-def gregorian_to_jalali_str(d_in):
-    """تبدیل تاریخ میلادی به رشته شمسی (YYYY/MM/DD)"""
-    if isinstance(d_in, str):
-        d_in = date.fromisoformat(d_in)
-    j_date = jdatetime.date.fromgregorian(date=d_in)
-    return j_date.strftime("%Y/%m/%d")
 
 def get_risk_label(score):
     if score is None:
@@ -71,16 +90,25 @@ def get_risk_label(score):
         return "خیلی زیاد"
     return "بحرانی"
 
-def normalize_raster_mean(values):
-    mean_val = float(np.mean(values, dtype=np.float64))
-    # اگر مقادیر رستر در بازه 0 تا 100 هستند، به بازه 0 تا 1 نرمال‌سازی شوند
-    if mean_val > 1.0:
-        mean_val /= 100.0
-    return max(0.0, min(mean_val, 1.0))
+def normalize_fuel(val):
+    if val > 1.0:
+        val /= 100.0
+    return max(0.0, min(val, 1.0))
+
+def normalize_topo(val):
+    """
+    نرمال‌سازی توپوگرافی:
+    اگر رستر شیب یا ارتفاع خام باشد مقادیر بر حداکثر شیب/کلاس وزن‌دهی نرمال می‌شوند
+    """
+    if val > 100.0:  # اگر ارتفاع یا بازه بزرگ بود
+        val = val / 3000.0
+    elif val > 1.0:  # اگر درصد شیب 0 تا 100 بود
+        val = val / 100.0
+    return max(0.05, min(val, 0.95))
 
 def extract_area_scores(geometry):
     if not FUEL_RASTER.exists() or not TOPO_RASTER.exists():
-        return 0.35, 0.30, 100
+        return 0.30, 0.25, 100
 
     try:
         with rasterio.open(FUEL_RASTER) as fuel_src, rasterio.open(TOPO_RASTER) as topo_src:
@@ -118,11 +146,14 @@ def extract_area_scores(geometry):
 
             valid_count = int(np.count_nonzero(valid))
             if valid_count == 0:
-                return 0.35, 0.30, 0
+                return 0.30, 0.25, 0
 
-            return normalize_raster_mean(fuel_data[valid]), normalize_raster_mean(topo_data[valid]), valid_count
+            fuel_mean = float(np.mean(fuel_data[valid]))
+            topo_mean = float(np.mean(topo_data[valid]))
+
+            return normalize_fuel(fuel_mean), normalize_topo(topo_mean), valid_count
     except Exception:
-        return 0.35, 0.30, 0
+        return 0.30, 0.25, 0
 
 def extract_series(payload):
     out = []
@@ -194,8 +225,8 @@ def load_layer_features(file_path, zone_type):
 def calculate_fli(fwi, fuel_s, topo_s):
     if fwi is None:
         fwi = 12.0
-    fuel_f = (fuel_s if fuel_s is not None else 0.35) * 30.0
-    topo_f = (topo_s if topo_s is not None else 0.30) * 25.0
+    fuel_f = (fuel_s if fuel_s is not None else 0.30) * 30.0
+    topo_f = (topo_s if topo_s is not None else 0.25) * 25.0
     fli = (WEIGHTS["fwi"] * fwi) + (WEIGHTS["fuel"] * fuel_f) + (WEIGHTS["topo"] * topo_f)
     return round(fli, 2)
 
@@ -205,13 +236,14 @@ def build_excel_report_safe(all_areas_data, today_str, tomorrow_str):
         from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
         from openpyxl.utils import get_column_letter
     except ImportError:
-        print("اطلاع: openpyxl نصب نیست. تولید فایل اکسل رد شد.")
+        print("اطلاع: openpyxl موجود نیست. ساخت اکسل رد شد.")
         return
 
     wb = openpyxl.Workbook()
     thin = Side(border_style="thin", color="000000")
     box_border = Border(left=thin, right=thin, top=thin, bottom=thin)
 
+    # 1. شیت خلاصه
     ws_summary = wb.active
     ws_summary.title = "خلاصه"
     ws_summary.views.sheetView[0].rightToLeft = True
@@ -226,19 +258,16 @@ def build_excel_report_safe(all_areas_data, today_str, tomorrow_str):
     all_risks = [a["forecast"][tomorrow_str]["fli"] for a in all_areas_data]
     mean_fli = round(sum(all_risks) / len(all_risks), 2) if all_risks else 15.0
 
-    # تبدیل تاریخ‌ها به شمسی برای درج در اکسل
-    jalali_tomorrow = gregorian_to_jalali_str(tomorrow_str)
-
     summary_rows = [
-        ("تاریخ پیش‌بینی (شمسی)", jalali_tomorrow),
-        ("فایل FLI", f"fli_fars_{tomorrow_str}.tif"),
+        ("تاریخ پیش‌بینی (هجری شمسی)", get_jalali_str(tomorrow_str)),
+        ("تاریخ میلادی", tomorrow_str),
+        ("فایل رستر FLI", f"fli_fars_{tomorrow_str}.tif"),
         ("سیستم مختصات", "EPSG:4326"),
-        ("تعداد مناطق پردازش‌شده", len(all_areas_data)),
-        ("حداقل FLI", round(min(all_risks), 2) if all_risks else 0),
-        ("حداکثر FLI", round(max(all_risks), 2) if all_risks else 50),
-        ("میانگین FLI", mean_fli),
+        ("تعداد کل مناطق", len(all_areas_data)),
+        ("حداقل شاخص FLI", round(min(all_risks), 2) if all_risks else 0),
+        ("حداکثر شاخص FLI", round(max(all_risks), 2) if all_risks else 50),
+        ("میانگین FLI استان", mean_fli),
         ("طبقه خطر استان", get_risk_label(mean_fli)),
-        ("رزولوشن فضایی", "0.0025 درجه (~250 متر)"),
     ]
 
     for r_idx, (label, val) in enumerate(summary_rows, start=3):
@@ -252,7 +281,7 @@ def build_excel_report_safe(all_areas_data, today_str, tomorrow_str):
 
     header_font = Font(name="B Nazanin", size=11, bold=True, color="FFFFFF")
     header_fill = PatternFill(start_color="8B0000", end_color="8B0000", fill_type="solid")
-    headers = ["ردیف", "نام منطقه", "نوع منطقه", "میانگین FLI", "حداقل FLI", "حداکثر FLI", "تعداد سلول معتبر", "طبقه خطر"]
+    headers = ["ردیف", "تاریخ (شمسی)", "نام منطقه", "نوع منطقه", "میانگین FLI", "شاخص پوشش (سوخت)", "شاخص توپوگرافی", "تعداد سلول معتبر", "طبقه خطر"]
 
     risk_colors = {
         "کم": "22C55E",
@@ -277,11 +306,12 @@ def build_excel_report_safe(all_areas_data, today_str, tomorrow_str):
             fc = item["forecast"][tomorrow_str]
             row_data = [
                 r_num - 1,
+                get_jalali_str(tomorrow_str),
                 item["name"],
                 item["type_fa"],
                 fc["fli"],
-                round(fc["fli"] * 0.75, 2),
-                round(fc["fli"] * 1.25, 2),
+                fc["fuel_score"],
+                fc["topo_score"],
                 item["valid_pixels"] or 1500,
                 fc["risk_label"],
             ]
@@ -289,23 +319,28 @@ def build_excel_report_safe(all_areas_data, today_str, tomorrow_str):
                 cell = ws.cell(row=r_num, column=col_idx, value=v)
                 cell.font = Font(name="B Nazanin", size=11)
                 cell.border = box_border
-                cell.alignment = Alignment(horizontal="center" if col_idx in [1, 8] else "right", vertical="center")
-                if col_idx == 8 and v in risk_colors:
+                cell.alignment = Alignment(horizontal="center" if col_idx in [1, 2, 9] else "right", vertical="center")
+                if col_idx == 9 and v in risk_colors:
                     cell.fill = PatternFill(start_color=risk_colors[v], end_color=risk_colors[v], fill_type="solid")
                     cell.font = Font(name="B Nazanin", size=11, bold=True, color="FFFFFF")
 
-        widths = [10, 32, 20, 14, 13, 13, 16, 14]
+        widths = [8, 14, 32, 18, 13, 16, 16, 16, 14]
         for idx, w in enumerate(widths, 1):
             ws.column_dimensions[get_column_letter(idx)].width = w
 
+    # شیت مناطق چهارگانه
     ws_prot = wb.create_sheet()
     write_area_sheet(ws_prot, "مناطق_چهارگانه", [a for a in all_areas_data if a["type"] == "protected"])
 
+    # شیت مناطق شکار ممنوع
     ws_hunt = wb.create_sheet()
     write_area_sheet(ws_hunt, "مناطق_شکار_ممنوع", [a for a in all_areas_data if a["type"] == "hunting"])
 
+    # ذخیره همزمان در هر دو مسیر
+    REPORT_DIR.mkdir(parents=True, exist_ok=True)
     wb.save(EXCEL_OUTPUT)
-    print(f"گزارش اکسل ایجاد شد: {EXCEL_OUTPUT}")
+    wb.save(EXCEL_REPORT_OUTPUT)
+    print(f"گزارش اکسل در هر دو مسیر با موفقیت به روز شد:\n1) {EXCEL_OUTPUT}\n2) {EXCEL_REPORT_OUTPUT}")
 
 def main():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -362,7 +397,7 @@ def main():
 
             csv_rows.append({
                 "date": d_tomorrow,
-                "jalali_date": gregorian_to_jalali_str(d_tomorrow),
+                "jalali_date": get_jalali_str(d_tomorrow),
                 "area_id": area["feature_id"],
                 "area_name": area["name"],
                 "area_type": area_obj["type_fa"],
@@ -378,7 +413,7 @@ def main():
             "generated_at": now_tehran().isoformat(),
             "today": d_today,
             "tomorrow": d_tomorrow,
-            "jalali_tomorrow": gregorian_to_jalali_str(d_tomorrow),
+            "jalali_tomorrow": get_jalali_str(d_tomorrow),
             "total_areas": len(all_areas),
         },
         "areas": json_areas_map,
